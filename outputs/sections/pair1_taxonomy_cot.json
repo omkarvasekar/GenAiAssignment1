@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Large language models exhibit emergent abilities that appear only at certain scales",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper\u202fA reports sharp, unpredictable performance jumps on several tasks as model size grows, interpreting these as genuine emergent abilities. Paper\u202fB shows that the same performance curves can be produced by the choice of a nonlinear or discontinuous metric, and that using linear or continuous metrics yields smooth, predictable scaling. Thus the disagreement stems from differing measurement protocols rather than a direct contradiction of results or a failed replication."
+}

@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Both papers claim to identify the compute\u2011optimal trade\u2011off between model size and training data for transformer language models, but they reach opposite conclusions about how to allocate compute budget.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Kaplan et al. (2020) find that, for a fixed compute budget, the optimal strategy is to train very large models on relatively modest amounts of data and stop well before convergence, emphasizing sample efficiency. In contrast, Hoffmann et al. (2022) argue that the optimal regime requires scaling model size and training tokens in equal proportion, showing that current large models are under\u2011trained and that a smaller model trained on more data (Chinchilla) outperforms larger counterparts. The disagreement stems from different experimental setups, training protocols, and evaluation metrics rather than a direct replication failure or a simple effect\u2011size difference."
+}

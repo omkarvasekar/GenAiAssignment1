@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "The optimal allocation of a fixed compute budget for training transformer language models should involve very large models trained on relatively modest data and stopped early (Paper A) versus models that scale model size and training tokens equally, with larger data yielding better performance (Paper B).",
+  "conflict_type": "contradictory_results",
+  "explanation": "Kaplan et al. (2020) report that compute\u2011efficient training favors extremely large models trained on a modest amount of data and stopped before convergence, implying that increasing data beyond a certain point yields diminishing returns. In contrast, Hoffmann et al. (2022) argue that for a given compute budget, model size and training tokens should be scaled in equal proportion, and that training far more tokens than previously used leads to superior performance, as demonstrated by Chinchilla. The two papers therefore present opposing conclusions about how to allocate compute between model size and data, leading to contradictory empirical results."
+}

@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "AI tools improve developer productivity",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper\u202fA reports a 55.8% speed\u2011up for professional developers completing a synthetic HTTP\u2011server task with GitHub Copilot, while Paper\u202fB finds a 19% slowdown for experienced open\u2011source developers working on real issues with state\u2011of\u2011the\u2011art AI tools. The disagreement stems from different task settings, developer populations, and real\u2011world versus controlled environments rather than a direct replication failure or methodological artifact."
+}

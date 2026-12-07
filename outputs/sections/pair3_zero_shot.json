@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Using AI pair programmers such as GitHub Copilot increases developer productivity, whereas using contemporary AI tools in real-world open-source projects decreases productivity.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A reports a controlled experiment where participants using GitHub Copilot completed a JavaScript HTTP server task 55.8% faster than those without the tool, indicating a substantial productivity boost. In contrast, Paper B\u2019s randomized controlled trial with experienced open-source developers found that allowing AI tools (Cursor Pro with Claude 3.5/3.7 Sonnet) actually increased task completion time by 19%, suggesting a slowdown. The two studies therefore present directly opposing results regarding the effect of AI on developer productivity."
+}

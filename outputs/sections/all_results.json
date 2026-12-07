@@ -1,0 +1,86 @@
+[
+  {
+    "pair_id": "pair1",
+    "input_mode": "sections",
+    "strategy": "zero_shot",
+    "model": "openai/gpt-oss-20b",
+    "paper_a_chars": 7994,
+    "paper_b_chars": 8500,
+    "output": {
+      "conflicting_claim": "Paper A asserts that large language models exhibit true emergent abilities that cannot be predicted by scaling laws, while Paper B argues that these apparent emergent abilities are artifacts of metric choice and statistical noise rather than genuine model behavior.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper A presents empirical observations of sharp, unpredictable performance jumps as model scale increases, interpreting them as evidence of emergent capabilities. Paper B contends that such jumps arise from discontinuous or nonlinear evaluation metrics and limited data, suggesting that the same results can be explained without invoking new emergent properties. The disagreement centers on whether the observed phenomena reflect fundamental changes in model behavior or are methodological artifacts."
+    },
+    "raw_response": "{\"conflicting_claim\":\"Paper A asserts that large language models exhibit true emergent abilities that cannot be predicted by scaling laws, while Paper B argues that these apparent emergent abilities are artifacts of metric choice and statistical noise rather than genuine model behavior.\",\"conflict_type\":\"methodological_disagreement\",\"explanation\":\"Paper A presents empirical observations of sharp, unpredictable performance jumps as model scale increases, interpreting them as evidence of emergent capabilities. Paper B contends that such jumps arise from discontinuous or nonlinear evaluation metrics and limited data, suggesting that the same results can be explained without invoking new emergent properties. The disagreement centers on whether the observed phenomena reflect fundamental changes in model behavior or are methodological artifacts.\"}"
+  },
+  {
+    "pair_id": "pair1",
+    "input_mode": "sections",
+    "strategy": "taxonomy_cot",
+    "model": "openai/gpt-oss-20b",
+    "paper_a_chars": 7994,
+    "paper_b_chars": 8500,
+    "output": {
+      "conflicting_claim": "Large language models exhibit emergent abilities that appear only at certain scales",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Paper\u202fA reports sharp, unpredictable performance jumps on several tasks as model size grows, interpreting these as genuine emergent abilities. Paper\u202fB shows that the same performance curves can be produced by the choice of a nonlinear or discontinuous metric, and that using linear or continuous metrics yields smooth, predictable scaling. Thus the disagreement stems from differing measurement protocols rather than a direct contradiction of results or a failed replication."
+    },
+    "raw_response": "{\"conflicting_claim\":\"Large language models exhibit emergent abilities that appear only at certain scales\",\"conflict_type\":\"methodological_disagreement\",\"explanation\":\"Paper\u202fA reports sharp, unpredictable performance jumps on several tasks as model size grows, interpreting these as genuine emergent abilities. Paper\u202fB shows that the same performance curves can be produced by the choice of a nonlinear or discontinuous metric, and that using linear or continuous metrics yields smooth, predictable scaling. Thus the disagreement stems from differing measurement protocols rather than a direct contradiction of results or a failed replication.\"}"
+  },
+  {
+    "pair_id": "pair2",
+    "input_mode": "sections",
+    "strategy": "zero_shot",
+    "model": "openai/gpt-oss-20b",
+    "paper_a_chars": 3580,
+    "paper_b_chars": 8500,
+    "output": {
+      "conflicting_claim": "The optimal allocation of a fixed compute budget for training transformer language models should involve very large models trained on relatively modest data and stopped early (Paper A) versus models that scale model size and training tokens equally, with larger data yielding better performance (Paper B).",
+      "conflict_type": "contradictory_results",
+      "explanation": "Kaplan et al. (2020) report that compute\u2011efficient training favors extremely large models trained on a modest amount of data and stopped before convergence, implying that increasing data beyond a certain point yields diminishing returns. In contrast, Hoffmann et al. (2022) argue that for a given compute budget, model size and training tokens should be scaled in equal proportion, and that training far more tokens than previously used leads to superior performance, as demonstrated by Chinchilla. The two papers therefore present opposing conclusions about how to allocate compute between model size and data, leading to contradictory empirical results."
+    },
+    "raw_response": "{\n  \"conflicting_claim\": \"The optimal allocation of a fixed compute budget for training transformer language models should involve very large models trained on relatively modest data and stopped early (Paper A) versus models that scale model size and training tokens equally, with larger data yielding better performance (Paper B).\",\n  \"conflict_type\": \"contradictory_results\",\n  \"explanation\": \"Kaplan et al. (2020) report that compute\u2011efficient training favors extremely large models trained on a modest amount of data and stopped before convergence, implying that increasing data beyond a certain point yields diminishing returns. In contrast, Hoffmann et al. (2022) argue that for a given compute budget, model size and training tokens should be scaled in equal proportion, and that training far more tokens than previously used leads to superior performance, as demonstrated by Chinchilla. The two papers therefore present opposing conclusions about how to allocate compute between model size and data, leading to contradictory empirical results.\"\n}"
+  },
+  {
+    "pair_id": "pair2",
+    "input_mode": "sections",
+    "strategy": "taxonomy_cot",
+    "model": "openai/gpt-oss-20b",
+    "paper_a_chars": 3580,
+    "paper_b_chars": 8500,
+    "output": {
+      "conflicting_claim": "Both papers claim to identify the compute\u2011optimal trade\u2011off between model size and training data for transformer language models, but they reach opposite conclusions about how to allocate compute budget.",
+      "conflict_type": "methodological_disagreement",
+      "explanation": "Kaplan et al. (2020) find that, for a fixed compute budget, the optimal strategy is to train very large models on relatively modest amounts of data and stop well before convergence, emphasizing sample efficiency. In contrast, Hoffmann et al. (2022) argue that the optimal regime requires scaling model size and training tokens in equal proportion, showing that current large models are under\u2011trained and that a smaller model trained on more data (Chinchilla) outperforms larger counterparts. The disagreement stems from different experimental setups, training protocols, and evaluation metrics rather than a direct replication failure or a simple effect\u2011size difference."
+    },
+    "raw_response": "{\"conflicting_claim\":\"Both papers claim to identify the compute\u2011optimal trade\u2011off between model size and training data for transformer language models, but they reach opposite conclusions about how to allocate compute budget.\",\"conflict_type\":\"methodological_disagreement\",\"explanation\":\"Kaplan et al. (2020) find that, for a fixed compute budget, the optimal strategy is to train very large models on relatively modest amounts of data and stop well before convergence, emphasizing sample efficiency. In contrast, Hoffmann et al. (2022) argue that the optimal regime requires scaling model size and training tokens in equal proportion, showing that current large models are under\u2011trained and that a smaller model trained on more data (Chinchilla) outperforms larger counterparts. The disagreement stems from different experimental setups, training protocols, and evaluation metrics rather than a direct replication failure or a simple effect\u2011size difference.\"}"
+  },
+  {
+    "pair_id": "pair3",
+    "input_mode": "sections",
+    "strategy": "zero_shot",
+    "model": "openai/gpt-oss-20b",
+    "paper_a_chars": 7947,
+    "paper_b_chars": 8500,
+    "output": {
+      "conflicting_claim": "Using AI pair programmers such as GitHub Copilot increases developer productivity, whereas using contemporary AI tools in real-world open-source projects decreases productivity.",
+      "conflict_type": "contradictory_results",
+      "explanation": "Paper A reports a controlled experiment where participants using GitHub Copilot completed a JavaScript HTTP server task 55.8% faster than those without the tool, indicating a substantial productivity boost. In contrast, Paper B\u2019s randomized controlled trial with experienced open-source developers found that allowing AI tools (Cursor Pro with Claude 3.5/3.7 Sonnet) actually increased task completion time by 19%, suggesting a slowdown. The two studies therefore present directly opposing results regarding the effect of AI on developer productivity."
+    },
+    "raw_response": "{\n  \"conflicting_claim\": \"Using AI pair programmers such as GitHub Copilot increases developer productivity, whereas using contemporary AI tools in real-world open-source projects decreases productivity.\",\n  \"conflict_type\": \"contradictory_results\",\n  \"explanation\": \"Paper A reports a controlled experiment where participants using GitHub Copilot completed a JavaScript HTTP server task 55.8% faster than those without the tool, indicating a substantial productivity boost. In contrast, Paper B\u2019s randomized controlled trial with experienced open-source developers found that allowing AI tools (Cursor Pro with Claude 3.5/3.7 Sonnet) actually increased task completion time by 19%, suggesting a slowdown. The two studies therefore present directly opposing results regarding the effect of AI on developer productivity.\"\n}"
+  },
+  {
+    "pair_id": "pair3",
+    "input_mode": "sections",
+    "strategy": "taxonomy_cot",
+    "model": "openai/gpt-oss-20b",
+    "paper_a_chars": 7947,
+    "paper_b_chars": 8500,
+    "output": {
+      "conflicting_claim": "AI tools improve developer productivity",
+      "conflict_type": "definition_scope_mismatch",
+      "explanation": "Paper\u202fA reports a 55.8% speed\u2011up for professional developers completing a synthetic HTTP\u2011server task with GitHub Copilot, while Paper\u202fB finds a 19% slowdown for experienced open\u2011source developers working on real issues with state\u2011of\u2011the\u2011art AI tools. The disagreement stems from different task settings, developer populations, and real\u2011world versus controlled environments rather than a direct replication failure or methodological artifact."
+    },
+    "raw_response": "{\"conflicting_claim\":\"AI tools improve developer productivity\",\"conflict_type\":\"definition_scope_mismatch\",\"explanation\":\"Paper\u202fA reports a 55.8% speed\u2011up for professional developers completing a synthetic HTTP\u2011server task with GitHub Copilot, while Paper\u202fB finds a 19% slowdown for experienced open\u2011source developers working on real issues with state\u2011of\u2011the\u2011art AI tools. The disagreement stems from different task settings, developer populations, and real\u2011world versus controlled environments rather than a direct replication failure or methodological artifact.\"}"
+  }
+]

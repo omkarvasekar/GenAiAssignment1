@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether the optimal compute allocation for training large language models requires scaling model size and training tokens equally or whether larger models should be trained on relatively modest amounts of data and stopped early",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper\u202fA reports empirical scaling laws that suggest larger models are more sample\u2011efficient and that the best use of a fixed compute budget is to train very large models on a modest amount of data, stopping before full convergence. Paper\u202fB, however, finds that current models are under\u2011trained and that compute\u2011optimal training demands that model size and token count be scaled together\u2014doubling the model size should be accompanied by doubling the training tokens. The disagreement stems from different training protocols and interpretations of the scaling relationships, rather than from a direct replication attempt or a simple reversal of results."
+}

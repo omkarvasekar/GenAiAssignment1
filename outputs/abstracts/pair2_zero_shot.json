@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Paper\u202fA claims that the optimal compute allocation for language models involves training very large models on a relatively modest amount of data and stopping early, whereas Paper\u202fB argues that compute\u2011optimal training requires scaling model size and training data equally, with larger models needing proportionally more data.",
+  "conflict_type": "methodological_disagreement",
+  "explanation": "Paper\u202fA derives empirical scaling laws showing that larger models are significantly more sample\u2011efficient, implying that a fixed compute budget should be spent on very large models with limited data. Paper\u202fB, based on training over 400 models, finds that current large models are under\u2011trained and that the optimal strategy is to double both model size and token count, contradicting the sample\u2011efficiency conclusion of Paper\u202fA."
+}

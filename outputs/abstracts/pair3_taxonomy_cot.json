@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "AI pair programming tools affect developer productivity in software development tasks",
+  "conflict_type": "definition_scope_mismatch",
+  "explanation": "Paper\u202fA reports that GitHub Copilot speeds up JavaScript HTTP\u2011server implementation by 55.8% in a controlled setting with novice developers, whereas Paper\u202fB finds that early\u20112025 AI tools (Cursor\u202fPro, Claude) slow down experienced open\u2011source developers on mature project tasks by 19%. The two studies differ in developer experience, task type, and AI toolset, leading to opposite conclusions about productivity effects."
+}
