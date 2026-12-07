@@ -1,0 +1,108 @@
+Header: Measuring the Impact of Early-2025 AI on | Experienced Open-Source Developer Productivity | Joel Becker∗, Nate Rush∗, Beth Barnes, David Rein | Model Evaluation & Threat Research (METR)
+Abstract: Despite widespread adoption, the impact of AI tools on software development in
+the wild remains understudied. We conduct a randomized controlled trial (RCT)
+to understand how AI tools at the February–June 2025 frontier affect the productivity of experienced open-source developers. 16 developers with moderate AI
+experience complete 246 tasks in mature projects on which they have an average of 5 years of prior experience. Each task is randomly assigned to allow or
+disallow usage of early-2025 AI tools. When AI tools are allowed, developers
+primarily use Cursor Pro, a popular code editor, and Claude 3.5/3.7 Sonnet. Before starting tasks, developers forecast that allowing AI will reduce completion
+time by 24%. After completing the study, developers estimate that allowing AI
+reduced completion time by 20%. Surprisingly, we find that allowing AI actually
+increases completion time by 19%—AI tooling slowed developers down. This
+slowdown also contradicts predictions from experts in economics (39% shorter)
+and ML (38% shorter). To understand this result, we collect and evaluate evidence for 21 properties of our setting that a priori could contribute to the observed
+slowdown effect—for example, the size and quality standards of projects, or prior
+developer experience with AI tooling. Although the influence of experimental artifacts cannot be entirely ruled out, the robustness of the slowdown effect across
+our analyses suggests it is unlikely to primarily be a function of our experimental
+design.
+
+[Introduction Excerpt]
+1 Introduction
+Software development is an important part of the modern economy, and a key domain for understanding and forecasting AI capabilities [1; 2]. Frontier AI systems demonstrate impressive capabilities on a wide range of software benchmarks [3; 4; 5; 6; 7; 8; 9] and in experiments measuring AI’s
+impact on developer productivity when completing synthetic tasks [10; 11]. However, tasks used in
+these lab experiments sacrifice realism for scale and efficiency: the tasks are typically self-contained,
+do not require much prior context/familiarity to understand and complete, and use algorithmic evaluation metrics which do not capture many important capabilities [12; 13; 14]. As a result, it can be
+difficult to draw inferences from results on these evaluations about AI’s impact in practice.
+To reduce the inferential gap between measurements of AI capabilities and real-world impact, one
+can measure the impact of AI systems in real-world settings (i.e. field experiments). Existing field
+experiments aimed at measuring AI’s impact on software development measure outcomes like number of added lines of code or number of tasks completed [15; 16; 17]. However, AI systems can
+affect these outcomes without productivity actually increasing—for example, code can be more verbose but functionally equivalent, and tasks can be broken up into multiple smaller tasks without the
+total amount of work changing—making it challenging to interpret these results.
+*Equal contribution. Correspondence to {nate, joel}@metr.org
+arXiv:2507.09089v2 [cs.AI] 25 Jul 2025
+
+Figure 1: Experts and study participants (experienced open-source contributors) substantially overestimate how much AI assistance will speed up developers—tasks take 19% more time when study
+participants can use AI tools like Cursor Pro. See Appendix D for detail on speedup percentage and
+confidence interval methodology.
+To directly measure the impact of AI tools on developer productivity, we conduct a randomized
+controlled trial by having 16 developers complete 246 tasks (2.0 hours on average) on well-known
+open-source repositories (23,000 stars on average) they regularly contribute to. Each task is randomly assigned to allow or disallow AI usage, and we measure how long it takes developers to
+complete tasks in each condition1. Developers, who typically have tens to hundreds of hours of
+prior experience using LLMs2, use AI tools considered state-of-the-art during February–June 2025
+(primarily Cursor Pro with Claude 3.5/3.7 Sonnet). We collect screen recordings as they work,
+providing a rich data source for analysis.
+B
+
+[Section 2 / Methodology Excerpt]
+2. Using unfiltered, “live” open-source repository tasks rather than synthetic or cherry-picked
+tasks,
+3. Using a fixed outcome measure (speedup on tasks defined before randomized treatment
+assignment),
+4. Recruiting experienced engineers with years of expertise in the target repositories, and
+5. Collecting rich data on time usage, AI code suggestions, and developers’ qualitative experiences.
+2 Methodology
+2.1 Developers and Repositories
+We recruit experienced developers from large open source repositories to work on real tasks defined
+on these repositories. Developers come from a mix of our professional networks and from outreach
+to active contributors to large, popular Github repositories. The developers are experienced software
+engineers (typically over a decade of experience), and are regular contributors to the repositories
+we use—on average, they have 5 years of experience working on their repository, representing 59%
+of that repository’s lifetime, over which time they have made 1,500 commits to the repo. As an
+incentive to participate, we pay developers $150/hour. Appendix G provides more detail about our
+recruitment and incentivization process.
+The repositories themselves are large and mature. On average, they have 23,000 stars, 1,100,000
+lines of code, 4,900 forks, 20,000 commits, and 710 committers, and they broadly have very high
+quality bars for code contributions. For example, one set of repository contribution guidelines concludes: “Phew. While the above may be a lot to remember [..] the motivation for enforcing process
+is to ensure that all code contributions meet a certain quality threshold.” Section G.7 details further
+statistics about individual developers and repositories.
+4
+
+Figure 3: Real issues completed during the study from the stdlibjs and mito repositories
+2.2 Experimental Design
+Each developer provides a list of real issues in their repository to work on as part of this study.
+Issues are typically bug reports, feature requests, or work items used to coordinate development.
+They range from brief problem descriptions to detailed analyses and represent work ranging from
+minutes to hours. Two example issues are shown in Figure 3. Many iss
+
+[Discussion / Conclusion Excerpt]
+4 Discussion
+We provide evidence that recent AI systems slow down experienced open-source developers with
+moderate AI experience completing real issues on large, popular repositories they are highly familiar
+with. This observed slowdown serves as some evidence that AI capabilities in the wild may be lower
+than results on commonly used benchmarks may suggest.
+Furthermore, we show that both experts and developers drastically overestimate the usefulness of AI
+on developer productivity, even after they have spent many hours using the tools. This underscores
+10
+
+Factors likely to contribute to slowdown
+Factor Type Relevant Observations
+Over-optimism about AI usefulness
+(C.1.1)
+/h⌢urglass-half • Developers forecast AI will decrease implementation time by 24%
+• Developers post hoc estimate AI decreased implementation time by 20%
+High developer familiarity with repositories (C.1.2)
+/user • Developers slowed down more on issues they are more familiar with
+• Developers report that their experience makes it difficult for AI to help them
+• Developers average 5 years experience and 1,500 commits on repositories
+Large and complex repositories (C.1.3) ♂robot • Developers report AI performs worse in large and complex environments
+• Repositories average 10 years old with >1,100,000 lines of code
+Low AI reliability (C.1.4) ♂robot • Developers accept <44% of AI generations
+• Majority report making major changes to clean up AI code
+• 9% of time spent reviewing/cleaning AI outputs
+Implicit repository context (C.1.5) ♂robot /user • Developers report AI doesn’t utilize important tacit knowledge or context
+Factors with unclear effect on slowdown
+Factor Type Relevant Observations
+Experimentally driven overuse of AI
+(C.2.1)
+/flask • Developers sometimes report overuse due to experiment
+• Similar slowdown from developers reporting overuse vs. normal use
+Unrepresentative task distributio

@@ -1,0 +1,98 @@
+Header: The Impact of AI on Developer Productivity: | Evidence from GitHub Copilot | Sida Peng,1∗ Eirini Kalliamvakou,2 Peter Cihon,2 Mert Demirer3 | 1Microsoft Research, 14820 NE 36th St, Redmond, USA | 2GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, USA | 3MIT Sloan School of Management, 100 Main Street Cambridge, USA
+Abstract: Generative AI tools hold promise to increase human productivity. This paper presents results from a controlled experiment with GitHub Copilot, an AI pair programmer. Recruited
+software developers were asked to implement an HTTP server in JavaScript as quickly as
+possible. The treatment group, with access to the AI pair programmer, completed the task
+55.8% faster than the control group. Observed heterogenous effects show promise for AI
+pair programmers to help people transition into software development careers.
+
+[Introduction Excerpt]
+Introduction
+Artificial intelligence (AI) applications hold promise to increase human productivity. A variety of AI models have demonstrated human-level capabilities in fields ranging from natural
+language understanding to image recognition [Zhang et al., 2022]. As these systems are deployed in the real-world, how do they change labor productivity? While there is a growing
+literature studying perceptions of AI tools, how people use them, and their implications for
+security and education [Nguyen and Nadi, 2022, Barke et al., 2022, Finnie-Ansley et al., 2022,
+Sandoval et al., 2022] there has been little research on productivity impacts of AI-powered tools
+1
+arXiv:2302.06590v1 [cs.SE] 13 Feb 2023
+
+in professional contexts, cf. [Mozannar et al., 2022, Vaithilingam et al., 2022, Ziegler et al., 2022].
+The potential productivity impacts of AI have major implications for the labor market and
+firms, including changes in employment, skills, and firm organization [Raj and Seamans, 2018,
+Agrawal et al., 2019].
+This paper studies the productivity effects of AI tools on software development. We present
+a controlled trial of GitHub Copilot, an AI pair programmer that suggests code and entire functions in real time based on context. GitHub Copilot is powered by OpenAI’s generative AI
+model, Codex [Chen et al., 2021]. In the trial, programmers were tasked and incentivized to
+implement an HTTP server in JavaScript as quickly as possible. The treated group had access
+to GitHub Copilot and watched a brief video explaining how to use the tool. The control group
+did not have access to GitHub Copilot but was otherwise unconstrained, i.e., they were free to
+use internet search and Stack Overflow to complete the task.
+The performance difference between treated and control groups are statistically and practically significant: the treated group completed the task 55.8% faster (95% confidence interval:
+21-89%). Developers with less programming experience, older programmers, and those who
+program more hours per day benefited the most. These heterogeneous effects point towards
+promise for AI-pair programmers in support of expanding access to careers in software development.
+The paper proceeds as follows. We first describe the design of the controlled trial and
+provide summary statistics. We then present the results. We conclude by a discussion on implications of the study for productivity research on AI-powered tools, its limitations, and future
+research directions on the broader economic impacts of AI-driven productivity.
+2
+
+Study Design
+We conducted a controlled experiment to mea
+
+[Section 2 / Methodology Excerpt]
+2
+
+Study Design
+We conducted a controlled experiment to measure the productivity impact of using GitHub
+Copilot in programming tasks. The experiment began on May 15, 2022 and ended on June 20,
+2022, right before GitHub Copilot became generally available. We recruited 95 professional
+programmers through Upwork, a freelancing platform. Participation in the experiment was
+advertised on Upwork as a job posting, looking to recruit freelancer developers. Figures 1 and
+2 show (respectively) the job posting and the contract that was sent to participants to sign, in
+accordance with Upwork’s policies. Once participants signed the contract, they were randomly
+split into control and treatment groups.
+Figure 3 shows the instructions sent to each group through email. The treated group was
+instructed to watch a 1-minute video introducing them to GitHub Copilot. In addition to the
+instructions, they also received an automated email with installation instructions for GitHub
+Copilot once granted access to the tool. We verify from telemetry after the experiment that all
+participants from the treated group have configured GitHub Copilot and accepted recommendations other than five who did not finish the sign up and thus started the experiment without the
+GitHub Copilot. Both treated and control groups were instructed to complete an entry survey to
+provide demographic information such as age, gender, location, and educational background.
+Before we began recruitment, we received approval for the study from the Microsoft Research
+Ethics Review Board.
+Participants were instructed to write an HTTP server in JavaScript—the treatment group
+would use GitHub Copilot to complete the task, while the control group would not. Besides the
+use of GitHub Copilot in the treated group, participants were unconstrained in their software
+development —they could use any sources of information as they normally do, such as internet
+search and Stack Overflow.
+3
+
+We calculated two metrics as a measure of performance for each group: task success and
+task completion time. Task success was measured as the percentage of participants in a group
+that adequately completed the task. Task completion time was measur
+
+[Discussion / Conclusion Excerpt]
+Discussion
+This paper presents evidence on the productivity effects of generative AI tools in software development. To the best of our knowledge, it is the first controlled experiment to measure the
+productivity of AI tools in professional software development. Our results suggest that Copilot
+has statistically and practically significant impact on productivity: the treated group that has
+access to GitHub Copilot was able to complete the task 55.8% faster than the control group.
+Further investigations into the productivity impacts of AI-powered tools in software development are warranted. This study examines a standardized programming task in an experiment
+to obtain a precise measure of productivity, instead of a task where developers collaborate on
+large projects in professional proprietary and/or open-source settings. Productivity benefits may
+7
+
+vary across specific tasks and programming languages, so more research is needed to understand
+how our results generalizes to other tasks. Finally, this study does not examine the effects of
+AI on code quality. AI assistance can increase code quality if it suggests code better than the
+programmer writes, or it can reduce quality if the programmer pays less attention to code. The
+code quality can have performance and security considerations that can change the real-world
+impact of AI.
+The heterogeneous effects identified in this study warrant close attention. Our results suggest that less experienced programmers benefit more from Copilot. If this result persists in
+further studies, the productivity benefits for novice programmers and programmers of older
+age point to important possibilities for skill initiatives that support job transitions into software
+development.
+The economic impacts of these models also warrant further research [Manning et al., 2022],
+with particular attention on their implications for labor market. In 2021, over 4.6 million people
+in the United States worked in computer and mathematical occupations,1 a Bureau of Labor
+Statistics category that includes computer programmers, data scientists, and statisticians. These
+workers earned $464.8 billion or roughly 2% of US GDP. If the results of this stud

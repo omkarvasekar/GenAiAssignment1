@@ -1,0 +1,8 @@
+Header: Published in Transactions on Machine Learning Research (08/2022) | Emergent Abilities of Large Language Models | Jason Wei 1 jasonwei@google.com | Yi Tay 1 yitay@google.com | Rishi Bommasani 2 nlprishi@stanford.edu | Colin Raffel 3 craffel@gmail.com
+Abstract: Scaling up language models has been shown to predictably improve performance and sample
+efficiency on a wide range of downstream tasks. This paper instead discusses an unpredictable
+phenomenon that we refer to as emergent abilities of large language models. We consider an
+ability to be emergent if it is not present in smaller models but is present in larger models.
+Thus, emergent abilities cannot be predicted simply by extrapolating the performance of
+smaller models. The existence of such emergence raises the question of whether additional
+scaling could potentially further expand the range of capabilities of language models.

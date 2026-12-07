@@ -1,0 +1,21 @@
+{
+  "pair_id": "pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Scaling Laws for Neural Language Models",
+    "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/2001.08361"
+  },
+  "paper_b": {
+    "title": "Training Compute-Optimal Large Language Models",
+    "authors": "Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals, Laurent Sifre",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2203.15556"
+  },
+  "conflicting_claim": "For compute-optimal LLM pre-training, the compute budget should be allocated primarily toward scaling model parameters rather than training tokens (N_opt ~ C^0.73 vs. D_opt ~ C^0.27).",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 1.1-1.2 (Equations 1.1-1.3, 1.7-1.8, Figure 3) and Section 6.1-6.2 (Equations 6.1-6.5, Figure 14): Predicts N_opt scales as C_min^0.73 and D_opt as C_min^0.27 (a 10x compute increase implies ~5.5x more parameters and ~1.8x more tokens), using models mostly below 1B parameters trained with a fixed 2.5e5-step cosine learning-rate schedule (Section 2.2, Section 3).",
+  "evidence_b": "Section 1 (Figure 1), Section 2 (Figure A1), Section 3 (Table 2), and Section 4.2 (Tables 6-9): Tuning the cosine learning-rate schedule length per token horizon across 400+ models (70M to >16B parameters) yields equal optimal scaling (N_opt ~ C^0.5, D_opt ~ C^0.5), directly explaining Kaplan et al.'s skew as a fixed-schedule artifact and showing Chinchilla (70B, 1.4T tokens) outperforms Gopher (280B, 300B tokens) at equal compute.",
+  "explanation": "Paper A prescribes allocating roughly three-quarters of additional compute to model size rather than dataset size, leaving large models undertrained by later standards. Paper B attributes that skewed exponent to Paper A's methodological choice of a fixed cosine learning-rate schedule across training horizons and smaller model scale, showing instead that parameters and tokens should scale equally."
+}

@@ -1,0 +1,21 @@
+{
+  "pair_id": "pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "The Impact of AI on Developer Productivity: Evidence from GitHub Copilot",
+    "authors": "Sida Peng, Eirini Kalliamvakou, Peter Cihon, Mert Demirer",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2302.06590"
+  },
+  "paper_b": {
+    "title": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity",
+    "authors": "Joel Becker, Nate Rush, Beth Barnes, David Rein",
+    "year": 2025,
+    "doi_or_url": "https://arxiv.org/abs/2507.09089"
+  },
+  "conflicting_claim": "AI coding assistants substantially accelerate software engineering task completion time across real-world development work.",
+  "conflict_type": "definition_scope_mismatch",
+  "evidence_a": "Study Design and Results (pp. 3-6, Figures 4 and 6, Table 1): In a randomized controlled trial of 95 Upwork freelance JavaScript programmers building a standardized, standalone HTTP server, the GitHub Copilot group completed the task 55.8% faster (71.17 min vs. 160.89 min, p = 0.0017), with less experienced programmers benefiting most.",
+  "evidence_b": "Abstract, Section 1.1, Section 2, Section 3 (Figure 1, Table 1), Appendix B (Table 3), and Appendix C.1: In an RCT of 16 experienced open-source maintainers completing 246 real issues in large, mature repositories they averaged 5 years and 1,500 commits on (~23k stars, 1.1M LoC), allowing early-2025 AI tools (Cursor Pro + Claude 3.5/3.7 Sonnet) increased completion time by 19%; Table 3 explicitly attributes the contrast with Peng et al. to task and population scope.",
+  "explanation": "While Paper A reports a 55.8% speedup and Paper B reports a 19% slowdown, their disagreement reflects a scope and setting mismatch in what 'developer productivity' tasks and populations are studied. Paper A tests less experienced freelancers on a small, greenfield synthetic task, whereas Paper B studies expert maintainers resolving complex issues in massive, familiar codebases where reviewing and adapting AI output adds overhead."
+}

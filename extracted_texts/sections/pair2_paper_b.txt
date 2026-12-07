@@ -1,0 +1,117 @@
+Header: Training Compute-Optimal Large Language Models | Jordan Hoffmann★, Sebastian Borgeaud★, Arthur Mensch★, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, | Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, | Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, | Erich Elsen, Jack W. Rae, Oriol Vinyals and Laurent Sifre★
+Abstract: We investigate the optimal model size and number of tokens for training a transformer language model
+under a given compute budget. We find that current large language models are significantly undertrained, a consequence of the recent focus on scaling language models whilst keeping the amount of
+trainingdataconstant. Bytrainingover400languagemodelsrangingfrom70milliontoover16billion
+parameters on 5 to 500 billion tokens, we find that for compute-optimal training, the model size and
+the number of training tokens should be scaled equally: for every doubling of model size the number
+of training tokens should also be doubled. We test this hypothesis by training a predicted computeoptimal model, Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and
+4× more more data. Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B),
+Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks.
+This also means that Chinchilla uses substantially less compute for fine-tuning and inference, greatly
+facilitating downstream usage. As a highlight, Chinchilla reaches a state-of-the-art average accuracy of
+67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher.
+
+[Introduction Excerpt]
+1. Introduction
+Recently a series of Large Language Models (LLMs) have been introduced (Brown et al., 2020; Lieber
+et al., 2021; Rae et al., 2021; Smith et al., 2022; Thoppilan et al., 2022), with the largest dense
+language models now having over 500 billion parameters. These large autoregressive transformers
+(Vaswani et al., 2017) have demonstrated impressive performance on many tasks using a variety of
+evaluation protocols such as zero-shot, few-shot, and fine-tuning.
+The compute and energy cost for training large language models is substantial (Rae et al., 2021;
+Thoppilan et al., 2022) and rises with increasing model size. In practice, the allocated training
+compute budget is often known in advance: how many accelerators are available and for how long
+we want to use them. Since it is typically only feasible to train these large models once, accurately
+estimating the best model hyperparameters for a given compute budget is critical (Tay et al., 2021).
+Kaplan et al. (2020) showed that there is a power law relationship between the number of
+parameters in an autoregressive language model (LM) and its performance. As a result, the field has
+beentraininglargerandlargermodels,expectingperformanceimprovements. Onenotableconclusion
+in Kaplan et al. (2020) is that large models should not be trained to their lowest possible loss to be
+compute optimal. Whilst we reach the same conclusion, we estimate that large models should be
+trained for many more training tokens than recommended by the authors. Specifically, given a 10×
+increase computational budget, they suggests that the size of the model should increase 5𝑌5× while
+the number of training tokens should only increase 1.8×. Instead, we find that model size and the
+number of training tokens should be scaled in equal proportions.
+Following Kaplan et al. (2020) and the training setup of GPT-3 (Brown et al., 2020), many of the
+recently trained large models have been trained for approximately 300 billion tokens (Table 1), in
+line with the approach of predominantly increasing model size when increasing compute.
+Corresponding authors: {jordanhoffmann|sborgeaud|amensch|sifre}@deepmind.com
+© 2023 DeepMind. All rights reserved
+arXiv:2203.15556v1 [cs.CL] 29 Mar 2022
+
+1017 1019 1021 1023 1025
+FLOPs
+10M
+100M
+1.0B
+10B
+100B
+1T
+Parameters
+Approach 1
+Approach 2
+Approach 3
+Kaplan et al (2020)
+ 
+Chinchilla (70B)
+Gopher (280B)
+GPT-3 (175B)
+Megatron-Turing NLG (530B)
+Figure 1 | Overlaid predictions. We overlay the predictions from our three different approaches,
+along with projections from Kaplan et al. (2020). We find that all th
+
+[Section 2 / Methodology Excerpt]
+2
+
+Table 1 | Current LLMs. We show five of the current largest dense transformer models, their size,
+and the number of training tokens. Other than LaMDA (Thoppilan et al., 2022), most models are
+trained for approximately 300 billion tokens. We introduce Chinchilla, a substantially smaller model,
+trained for much longer than 300B tokens.
+Model Size (# Parameters) Training Tokens
+LaMDA (Thoppilan et al., 2022) 137 Billion 168 Billion
+GPT-3 (Brown et al., 2020) 175 Billion 300 Billion
+Jurassic (Lieber et al., 2021) 178 Billion 300 Billion
+Gopher (Rae et al., 2021) 280 Billion 300 Billion
+MT-NLG 530B (Smith et al., 2022) 530 Billion 270 Billion
+Chinchilla 70 Billion 1.4 Trillion
+2. Related Work
+Large language models. A variety of large language models have been introduced in the last few
+years. These include both dense transformer models (Brown et al., 2020; Lieber et al., 2021; Rae
+et al., 2021; Smith et al., 2022; Thoppilan et al., 2022) and mixture-of-expert (MoE) models (Du
+et al., 2021; Fedus et al., 2021; Zoph et al., 2022). The largest dense transformers have passed 500
+billion parameters (Smith et al., 2022). The drive to train larger and larger models is clear—so far
+increasing the size of language models has been responsible for improving the state-of-the-art in many
+language modelling tasks. Nonetheless, large language models face several challenges, including
+their overwhelming computational requirements (the cost of training and inference increase with
+model size) (Rae et al., 2021; Thoppilan et al., 2022) and the need for acquiring more high-quality
+training data. In fact, in this work we find that larger, high quality datasets will play a key role in any
+further scaling of language models.
+Modelling the scaling behavior. Understanding the scaling behaviour of language models and
+their transfer properties has been important in the development of recent large models (Hernandez
+et al., 2021; Kaplan et al., 2020). Kaplan et al. (2020) first showed a predictable relationship between
+model size and loss over many orders of magnitude. The authors investigate the question of choosing
+the optimal model size to train for a given compute budget. Similar to us,
+
+[Discussion / Conclusion Excerpt]
+5. Discussion & Conclusion
+The trend so far in large language model training has been to increase the model size, often without
+increasing the number of training tokens. The largest dense transformer, MT-NLG 530B, is now
+over 3× larger than GPT-3’s 170 billion parameters from just two years ago. However, this model,
+as well as the majority of existing large models, have all been trained for a comparable number
+of tokens—around 300 billion. While the desire to train these mega-models has led to substantial
+engineering innovation, we hypothesize that the race to train larger and larger models is resulting in
+models that are substantially underperforming compared to what could be achieved with the same
+compute budget.
+We propose three predictive approaches towards optimally setting model size and training duration, based on the outcome of over 400 training runs. All three approaches predict that Gopher is
+substantially over-sized and estimate that for the same compute budget a smaller model trained on
+more data will perform better. We directly test this hypothesis by training Chinchilla, a 70B parameter
+model, and show that it outperforms Gopher and even larger models on nearly every measured
+evaluation task.
+Whilst our method allows us to make predictions on how to scale large models when given
+additional compute, there are several limitations. Due to the cost of training large models, we only
+have two comparable training runs at large scale (Chinchilla and Gopher), and we do not have
+additional tests at intermediate scales. Furthermore, we assume that the efficient computational
+frontier can be described by a power-law relationship between the compute budget, model size, and
+numberoftrainingtokens. However, weobservesomeconcavityin log ( 𝑁𝑜𝑝𝑡 ) athighcomputebudgets
+(see Appendix E). This suggests that we may still be overestimating the optimal size of large models.
+Finally, the tr

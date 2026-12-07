@@ -1,0 +1,21 @@
+{
+  "pair_id": "pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Emergent Abilities of Large Language Models",
+    "authors": "Jason Wei, Yi Tay, Rishi Bommasani, Colin Raffel, Barret Zoph, Sebastian Borgeaud, Dani Yogatama, Maarten Bosma, Denny Zhou, Donald Metzler, Ed H. Chi, Tatsunori Hashimoto, Oriol Vinyals, Percy Liang, Jeff Dean, William Fedus",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2206.07682"
+  },
+  "paper_b": {
+    "title": "Are Emergent Abilities of Large Language Models a Mirage?",
+    "authors": "Rylan Schaeffer, Brando Miranda, Sanmi Koyejo",
+    "year": 2023,
+    "doi_or_url": "https://arxiv.org/abs/2304.15004"
+  },
+  "conflicting_claim": "Large language models exhibit sharp, discontinuous emergent abilities at critical scale thresholds that cannot be predicted by extrapolating smaller-model scaling.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 2, Section 3 (Figure 2), and Section 4 (Figure 3, Table 1): Across 5 model families and 20+ tasks (including BIG-Bench arithmetic/IPA/unscramble/Persian QA, TruthfulQA, Grounded mappings, MMLU, WiC), performance remains near random before jumping sharply at ~10^22-10^24 FLOPs; Appendix A.1-A.2 (Figures 5-7) argues emergence persists even under generative metrics like BLEU, ROUGE, and BLEURT.",
+  "evidence_b": "Section 2 (Figure 2), Section 3 (Figures 3-4), and Section 4 (Figures 5-6): Over 92% of hand-annotated emergent BIG-Bench abilities occur under discontinuous or nonlinear metrics (Multiple Choice Grade 76.12%, Exact String Match 16.42%); replacing them with continuous metrics (Token Edit Distance, Brier Score) or increasing test-set resolution eliminates the sharp phase transitions.",
+  "explanation": "Paper A argues that unpredictable, discontinuous phase transitions are a fundamental scaling property of LLMs, whereas Paper B shows those sharp jumps are largely measurement artifacts caused by nonlinear or discontinuous evaluation metrics and insufficient test-set resolution. When evaluated on continuous metrics or underlying per-token cross-entropy, performance scales smoothly and predictably."
+}
