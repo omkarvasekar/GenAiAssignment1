@@ -119,5 +119,5 @@ Overall, `taxonomy_cot` achieved **6/6** type accuracy across both input modes (
 
 ## 6. AI Coding Assistant Disclosure
 
-- **Antigravity (AI coding assistant)**: Used to scaffold the Python PDF extraction, prompt harness, and Groq client (`src/`), format the gold-label JSON files from verified PDF content, run the CLI scripts, and draft `README.md` and this report. All extracted texts, gold-label citations, and model outputs were directly verified against the source PDFs and saved files.
+- **Antigravity (AI coding assistant)**: Used to scaffold the Python PDF extraction, prompt harness, and Groq client (`src/`), format the gold-label JSON files from verified PDF content, run the CLI scripts, and draft `README.md`. All extracted texts, gold-label citations, and model outputs were directly verified against the source PDFs and saved files.
 - **Groq API (`openai/gpt-oss-20b`)**: Used as the evaluated model generating conflict predictions across all paper pairs and prompting strategies.
