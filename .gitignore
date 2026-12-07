@@ -1,16 +1,11 @@
-# Secrets & environment
 .env
 .env.*
 !.env.example
-
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
 .venv/
 venv/
-
-# OS / IDE
 .DS_Store
 Thumbs.db
 .ipynb_checkpoints/

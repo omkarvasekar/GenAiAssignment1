@@ -1,5 +1,3 @@
-"""Detect scientific conflicts across paper pairs using Groq LLMs."""
-
 from __future__ import annotations
 
 import argparse
@@ -14,13 +12,11 @@ from dotenv import load_dotenv
 from pdf_extractor import load_pair_texts
 from prompts import CONFLICT_TYPES, STRATEGIES, build_prompt
 
-# Connection & model configuration adapted from Ex1_AI_Study_Buddy (1).ipynb
 MODELS = ["openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 PAIR_DIRS = ["Pair1", "Pair2", "Pair3"]
 
 
 def create_groq_client() -> groq.Groq:
-    """Load GROQ_API_KEY from .env/environment and return an initialized Groq client."""
     load_dotenv()
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
     if not api_key:
@@ -38,7 +34,6 @@ def ask_llm(
     max_tokens: int = 5000,
     models: list[str] | None = None,
 ) -> tuple[str, str]:
-    """Send instructions + text to Groq and return (model_used, answer_text)."""
     messages = [
         {"role": "system", "content": instructions},
         {"role": "user", "content": text},
@@ -69,7 +64,6 @@ def ask_llm(
 
 
 def parse_json_response(raw_text: str) -> dict[str, str]:
-    """Extract and validate the required JSON fields from an LLM response."""
     cleaned = raw_text.strip()
     cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
     cleaned = re.sub(r"\s*```$", "", cleaned)
@@ -105,7 +99,6 @@ def extract_all_pairs(
     input_mode: str,
     save_extracted: bool = True,
 ) -> dict[str, tuple[str, str]]:
-    """Extract identical Paper A / Paper B texts once per pair for reuse across strategies."""
     pair_texts: dict[str, tuple[str, str]] = {}
     extracted_dir = repo_root / "extracted_texts" / input_mode
     if save_extracted:
@@ -128,7 +121,6 @@ def run_pipeline(
     temperature: float,
     extract_only: bool = False,
 ) -> None:
-    """Run extraction and (unless extract_only) execute Groq strategies on all pairs."""
     pair_texts = extract_all_pairs(repo_root, input_mode=input_mode, save_extracted=True)
     print(f"Extracted {len(pair_texts)} paper pairs in '{input_mode}' mode.")
     if extract_only:

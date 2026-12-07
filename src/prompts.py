@@ -1,5 +1,3 @@
-"""Prompting strategies for scientific conflict detection."""
-
 from __future__ import annotations
 
 CONFLICT_TYPES = [
@@ -81,7 +79,6 @@ STRATEGIES: dict[str, dict[str, str]] = {
 
 
 def build_prompt(strategy_name: str, paper_a_text: str, paper_b_text: str) -> tuple[str, str]:
-    """Return (system_instruction, user_prompt) for the requested strategy."""
     if strategy_name not in STRATEGIES:
         raise ValueError(f"Unknown strategy '{strategy_name}'. Available: {list(STRATEGIES)}")
     strategy = STRATEGIES[strategy_name]
