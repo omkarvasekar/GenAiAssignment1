@@ -1,6 +1,6 @@
 # Scientific Conflict Detection with Prompting (Assignment 1)
 
-This repository implements an LLM prompting pipeline to detect and classify scientific disagreements across three computer science paper pairs (`Pair1/`, `Pair2/`, `Pair3/`) using Groq (`openai/gpt-oss-20b` with fallback to `qwen/qwen3.8-27b`, matching `Ex1_AI_Study_Buddy (1).ipynb`).
+This repository implements an LLM prompting pipeline to detect and classify scientific disagreements across three computer science paper pairs (`Pair1/`, `Pair2/`, `Pair3/`) using Groq (`openai/gpt-oss-20b` with fallback to `qwen/qwen3.8-27b`).
 
 ## Repository Structure
 

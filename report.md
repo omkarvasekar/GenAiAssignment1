@@ -17,16 +17,73 @@ We curated three landmark computer science / AI paper pairs centered on influent
    - **Paper B**: Becker et al. (2025), *Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity* (`arXiv:2507.09089`).
    - **Significance**: Both run randomized controlled trials yet reach opposite signs (+55.8% speedup vs. +19% completion time) because Paper A studies 95 Upwork freelancers on a greenfield JS HTTP-server task, whereas Paper B studies 16 experienced maintainers resolving 246 real issues in mature repositories (~23k stars, 1.1M LoC) they deeply know.
 
-## 2. Prompting Strategies
+## 2. Exact Prompts Used
 
-All runs used Groq (`openai/gpt-oss-20b`, `temperature=0.3`, `reasoning_effort="low"`) on identical extracted inputs per pair (`abstracts` mode, plus a `sections` ablation capped at 8,500 chars with Abstract + Intro + Section 2 + Discussion).
+Both strategies ran on Groq (`openai/gpt-oss-20b`, `temperature=0.3`, `reasoning_effort="low"`) over identical extracted inputs per pair (`abstracts` mode, plus a `sections` ablation capped at 8,500 chars with Abstract + Intro + Section 2 + Discussion).
 
-- **Strategy 1 (`zero_shot`)**:
-  - *System*: `"You are a scientific literature analyst. Given Paper A and Paper B, identify the scientific conflict between them and return ONLY valid JSON with no markdown code fences or extra prose."`
-  - *User*: Lists the 6 `conflict_type` labels without definitions, requests JSON `{conflicting_claim, conflict_type, explanation}` (2–4 sentences), and appends `=== PAPER A ===` and `=== PAPER B ===`.
-- **Strategy 2 (`taxonomy_cot`)**:
-  - *System*: `"You are an expert meta-science reviewer specializing in diagnosing why scientific papers disagree. Analyze both papers carefully before emitting ONLY a single valid JSON object (no markdown fences, no extra text outside JSON)."`
-  - *User*: Supplies explicit definitions and decision boundaries for all 6 conflict categories, directs a 4-step silent trace (Paper A claim/method/scope; Paper B claim/method/scope; exact axis of divergence; JSON output), and appends the identical paper texts.
+### Strategy 1: `zero_shot`
+
+- **System**: `You are a scientific literature analyst. Given Paper A and Paper B, identify the scientific conflict between them and return ONLY valid JSON with no markdown code fences or extra prose.`
+- **User**:
+
+```text
+Compare Paper A and Paper B and determine how they conflict.
+
+Allowed conflict_type values (choose exactly one):
+- contradictory_results
+- methodological_disagreement
+- replication_failure
+- definition_scope_mismatch
+- effect_size_disagreement
+- outdated_information
+
+Return a JSON object with exactly these keys:
+{
+  "conflicting_claim": "<one-sentence statement of the disputed claim>",
+  "conflict_type": "<one of the 6 allowed conflict_type values>",
+  "explanation": "<2-4 sentences explaining the disagreement between Paper A and Paper B>"
+}
+
+=== PAPER A ===
+{paper_a_text}
+
+=== PAPER B ===
+{paper_b_text}
+```
+
+### Strategy 2: `taxonomy_cot`
+
+- **System**: `You are an expert meta-science reviewer specializing in diagnosing why scientific papers disagree. Analyze both papers carefully before emitting ONLY a single valid JSON object (no markdown fences, no extra text outside JSON).`
+- **User**:
+
+```text
+Classify the scientific conflict between Paper A and Paper B using the taxonomy below.
+
+Conflict Taxonomy & Decision Boundaries:
+1. contradictory_results: Both papers test essentially the same setup/population/metric and reach opposite qualitative conclusions.
+2. methodological_disagreement: Papers reach different conclusions because they use or critique different experimental setups, training regimes, metrics, baselines, or statistical methods (e.g., Paper B shows Paper A's result is an artifact of Paper A's metric or protocol).
+3. replication_failure: Paper B directly attempts to reproduce Paper A's experiment/protocol under the same conditions and fails to obtain the reported result.
+4. definition_scope_mismatch: Papers disagree because they study different populations, task settings, regimes, or definitions of a construct (e.g., greenfield toy tasks vs. complex real-world maintenance, or different definitions of a term).
+5. effect_size_disagreement: Both papers agree on the direction of an effect, but differ substantially on its magnitude or practical significance.
+6. outdated_information: Paper B supersedes Paper A strictly because newer data, models, or standards replaced older knowledge without a deeper methodological or scope dispute.
+
+Before deciding, silently trace these 4 steps:
+Step 1: State Paper A's core claim, method/metrics, and study scope.
+Step 2: State Paper B's core claim, method/metrics, and study scope.
+Step 3: Identify whether the divergence stems from measurement/protocol artifacts (methodological_disagreement), different populations/task scopes (definition_scope_mismatch), direct failed reproduction (replication_failure), effect magnitude (effect_size_disagreement), or pure opposite outcomes under matching setups (contradictory_results).
+Step 4: Output ONLY the final JSON object with exact keys:
+{
+  "conflicting_claim": "<concise sentence stating the shared disputed claim>",
+  "conflict_type": "<exact snake_case label from the 6 categories above>",
+  "explanation": "<2-4 clear sentences citing how Paper A and Paper B differ>"
+}
+
+=== PAPER A ===
+{paper_a_text}
+
+=== PAPER B ===
+{paper_b_text}
+```
 
 ## 3. Evaluation Results
 
